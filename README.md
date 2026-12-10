@@ -72,13 +72,12 @@ The schema and seed only load when the database volume is empty, which is why
 
 - BIGINT GENERATED ALWAYS AS IDENTITY is the modern Postgres way to auto-number rows (preferred over SERIAL) 
 - NUMERIC(12,2) is exact decimal storage. FLOAT stores approximations, so 0.1 + 0.2 can become 0.30000000000000004, which is unacceptable for money.
-- TIMESTAMPTZ stores time with timezone, so "older than 1 hour" is correct regardless of server location.
+- TIMESTAMPTZ stores time with timezone, so older than 1 hour is correct regardless of server location.
 - CHECK on status and amount means that even if the API has a bug, the database refuses bad data. 
 - CHECK (total = amount + fee) stops inconsistent money rows.
 --- NB -- The composite foreign key is the strongest part of this schema. UNIQUE (id, customer_id) on recipients lets transfers reference the pair, so the database itself guarantees a transfer can never use someone else's recipient.
 - Indexes speed up the "customer's transfers, newest first" endpoint and the status filter.
- TIMESTAMPTZ  NOT NULL DEFAULT NOW(),
-    -- lets transfers prove "this recipient belongs to this customer"
+- TIMESTAMPTZ  NOT NULL DEFAULT NOW(),lets transfers prove this recipient belongs to this customer
 
 # seed.sql
 
@@ -155,7 +154,7 @@ case, int/float/string inputs, and rejection of 9.99, 0, -5, 1000.01 and 5000.
 `PATCH /transfers/{id}/cancel`  Cancels a PENDING transfer. 404 if missing, 409 if not PENDING. 
 `GET /customers/{id}/transfers`  Newest first, optional `?status=` filter. 404 for an unknown customer. 
 
-# Envirnment and running the tests
+# Running the API locally
 
 - $env:DB_PASSWORD = "changeme"
 - python -m uvicorn app.main:app --reload
@@ -184,7 +183,7 @@ case, int/float/string inputs, and rejection of 9.99, 0, -5, 1000.01 and 5000.
 
 -## Task 4: Run it anywhere
 
-- I generated the following files using claude and the previous workflow yml file i had on my project 
+- I used an AI assistant (Claude) to help draft these files, then tested them myself, docker compose up from a fresh clone, and CI on GitHub
 
 - `Dockerfile`: builds the API image.
 - `docker-compose.yml`: starts the API and PostgreSQL with one command.
@@ -207,7 +206,6 @@ case, int/float/string inputs, and rejection of 9.99, 0, -5, 1000.01 and 5000.
 
 ## Assumptions i made
 
-- I assumed that FAILED and CANCELLED transfers are excluded because no money moved.--
 - Query (b) excludes FAILED and CANCELLED transfers, since no money moved.
 - A recipient belongs to exactly one customer, as the brief states.
 - An unknown customer or recipient on `POST /transfers` returns 400, because it is invalid input.
