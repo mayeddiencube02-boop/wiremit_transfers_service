@@ -39,7 +39,7 @@ git push -u origin main
 You need Docker Desktop (or Docker Engine with the Compose plugin).
 
 ```bash
-git clone https://github.com/YOUR-GITHUB-USERNAME/wiremit_transfers_service.git
+git clone https://github.com/mayeddiencube02-boop/wiremit_transfers_service.git
 cd wiremit_transfers_service
 cp .env.example .env          # Windows PowerShell: Copy-Item .env.example .env
 docker compose up --build
@@ -96,7 +96,7 @@ The schema and seed only load when the database volume is empty, which is why
 - (b) DATE_TRUNC('month', NOW()) gives the first moment of this month. Using >= start and < next month's start is the correct range pattern (it avoids edge-case bugs at month end). GROUP BY plus SUM aggregates per customer, and ORDER BY ... DESC puts the highest first. The brief doesn't say which statuses count, so I made an assumption.
 - (c) NOT EXISTS finds customers with no matching transfer. It's safe and clear, and it's the standard alternative to LEFT JOIN ... IS NULL.
 
-- Expected results: (a) transfers 2, 6 and 9, (b) Rutendo 1500.00 / 45.00, Eddie 475.00 / 14.25, Kelvin 60.00 / 4.00, (c) Naomi Dube.
+- Expected results: (a) transfers 2, 6 and 9, (b) Rutendo 1500.00 / 45.00, Eddie 475.00 / 14.25, Kelvin 60.00 / 4.00, (c) Naomi Matavire.
 
 # TROUBLESHOOTING 
 
