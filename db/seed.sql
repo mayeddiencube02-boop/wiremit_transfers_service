@@ -2,10 +2,10 @@
 
 
 INSERT INTO customers (full_name, email) VALUES
-    ('Kelvin Moyo',     'kelvin@gmail.com'),
-    ('Rutendo Chivunga',  'rutendo@gmail.com'),
-    ('Eddie Ncube',     'eddie@gmail.com'),
-    ('Naomi Matavire',      'naomi@gmail.com');   -- never sends a transfer (query c)
+    ('Kelvin Moyo',     'kelvin@example.com'),
+    ('Rutendo Chivunga',  'rutendo@example.com'),
+    ('Eddie Ncube',     'eddie@example.com'),
+    ('Naomi Matavire',      'naomi@example.com');   -- never sends a transfer (query c)
 
 INSERT INTO recipients (customer_id, full_name, phone) VALUES
     (1, 'Tariro Moyo',      '+263781000001'),
